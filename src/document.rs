@@ -6,9 +6,9 @@ use std::io;
 use std::io::prelude::*;
 use std::path::Path;
 
+use crate::style::Style;
 use crate::style::styled;
 use crate::style::tabbed;
-use crate::style::Style;
 
 #[derive(Copy, Clone)]
 pub struct Cursor {

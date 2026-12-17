@@ -6,8 +6,8 @@ use std::mem;
 use std::os::unix::io::AsRawFd;
 use std::panic;
 use std::ptr::addr_of_mut;
-use std::sync::mpsc;
 use std::sync::OnceLock;
+use std::sync::mpsc;
 use std::thread;
 
 pub const HIDE_CURSOR: &[u8; 6] = b"\x1b[?25l";
@@ -314,9 +314,11 @@ pub fn init() -> io::Result<(Box<In>, Box<Out>)> {
     let stdin_tx = tx.clone();
     let signal_tx = tx.clone();
 
-    thread::spawn(move || loop {
-        // TODO: send event indicating panic back to main thread
-        stdin_tx.send(process_keypress()).unwrap();
+    thread::spawn(move || {
+        loop {
+            // TODO: send event indicating panic back to main thread
+            stdin_tx.send(process_keypress()).unwrap();
+        }
     });
 
     thread::spawn(move || {
@@ -349,8 +351,14 @@ pub fn init() -> io::Result<(Box<In>, Box<Out>)> {
 
     unsafe {
         // TODO: error handling
-        libc::signal(libc::SIGWINCH, handle_resize as *const () as libc::sighandler_t);
-        libc::signal(libc::SIGCONT, handle_cont as *const () as libc::sighandler_t);
+        libc::signal(
+            libc::SIGWINCH,
+            handle_resize as *const () as libc::sighandler_t,
+        );
+        libc::signal(
+            libc::SIGCONT,
+            handle_cont as *const () as libc::sighandler_t,
+        );
     }
 
     // TODO: send event indicating panic

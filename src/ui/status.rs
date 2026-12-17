@@ -2,8 +2,8 @@ use std::io;
 
 use crate::document::Cursor;
 use crate::document::Document;
-use crate::style::styled;
 use crate::style::Style;
+use crate::style::styled;
 use crate::terminal::Event;
 use crate::ui::Component;
 use crate::ui::Window;
