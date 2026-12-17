@@ -349,8 +349,8 @@ pub fn init() -> io::Result<(Box<In>, Box<Out>)> {
 
     unsafe {
         // TODO: error handling
-        libc::signal(libc::SIGWINCH, handle_resize as libc::sighandler_t);
-        libc::signal(libc::SIGCONT, handle_cont as libc::sighandler_t);
+        libc::signal(libc::SIGWINCH, handle_resize as *const () as libc::sighandler_t);
+        libc::signal(libc::SIGCONT, handle_cont as *const () as libc::sighandler_t);
     }
 
     // TODO: send event indicating panic
